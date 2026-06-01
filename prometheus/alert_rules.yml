@@ -1,0 +1,39 @@
+groups:
+  - name: flask_alerts
+    rules:
+
+      - alert: FlaskAppDown
+        expr: up{job="flask-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Flask app is DOWN"
+          description: "Flask app has been unreachable for 1 minute."
+
+      - alert: HighCPU
+        expr: flask_cpu_usage_percent > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU usage is above 80%"
+
+      - alert: HighMemory
+        expr: flask_memory_usage_percent > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memory usage is above 80%"
+
+      - alert: HighErrorRate
+        expr: |
+          rate(flask_request_count_total{status=~"5.."}[5m])
+          /
+          rate(flask_request_count_total[5m]) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than 5% of requests are failing"

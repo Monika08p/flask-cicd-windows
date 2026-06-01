@@ -1,0 +1,101 @@
+{
+  "title": "Flask CI/CD Dashboard",
+  "uid": "flask-cicd-win-001",
+  "timezone": "browser",
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Rate (requests per second)",
+      "type": "graph",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "rate(flask_request_count_total[1m])",
+          "legendFormat": "{{method}} {{endpoint}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Response Latency p95 (seconds)",
+      "type": "graph",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, rate(flask_request_latency_seconds_bucket[5m]))",
+          "legendFormat": "p95 latency"
+        },
+        {
+          "expr": "histogram_quantile(0.50, rate(flask_request_latency_seconds_bucket[5m]))",
+          "legendFormat": "p50 latency"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "CPU Usage %",
+      "type": "gauge",
+      "gridPos": { "x": 0, "y": 8, "w": 8, "h": 6 },
+      "targets": [
+        { "expr": "flask_cpu_usage_percent", "legendFormat": "CPU %" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "steps": [
+              { "value": 0,  "color": "green"  },
+              { "value": 70, "color": "yellow" },
+              { "value": 85, "color": "red"    }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Memory Usage %",
+      "type": "gauge",
+      "gridPos": { "x": 8, "y": 8, "w": 8, "h": 6 },
+      "targets": [
+        { "expr": "flask_memory_usage_percent", "legendFormat": "Memory %" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "steps": [
+              { "value": 0,  "color": "green"  },
+              { "value": 75, "color": "yellow" },
+              { "value": 85, "color": "red"    }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Active Requests",
+      "type": "stat",
+      "gridPos": { "x": 16, "y": 8, "w": 8, "h": 6 },
+      "targets": [
+        { "expr": "flask_active_requests", "legendFormat": "Active" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Error Rate (5xx %)",
+      "type": "graph",
+      "gridPos": { "x": 0, "y": 14, "w": 24, "h": 7 },
+      "targets": [
+        {
+          "expr": "100 * rate(flask_request_count_total{status=~'5..'}[5m]) / rate(flask_request_count_total[5m])",
+          "legendFormat": "5xx error percent"
+        }
+      ]
+    }
+  ]
+}

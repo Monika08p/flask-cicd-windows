@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flask CI/CD Demo</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 40px 48px;
+      max-width: 640px;
+      width: 92%;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #22c55e22;
+      border: 1px solid #22c55e;
+      color: #22c55e;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: .75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 6px; color: #f8fafc; }
+    .sub { color: #64748b; margin-bottom: 28px; font-size: .92rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .box .label { font-size: .7rem; color: #64748b; text-transform: uppercase; letter-spacing: .8px; }
+    .box .value { font-size: .98rem; font-weight: 600; color: #38bdf8; margin-top: 4px; }
+    .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 20px;
+      font-size: .84rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.sec { background: #334155; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Deployed by Jenkins</div>
+    <h1>Flask CI/CD Demo</h1>
+    <p class="sub">GitHub → Jenkins → Docker → Prometheus → Grafana</p>
+    <div class="grid">
+      <div class="box">
+        <div class="label">Version</div>
+        <div class="value">{{ version }}</div>
+      </div>
+      <div class="box">
+        <div class="label">Build Number</div>
+        <div class="value">{{ build }}</div>
+      </div>
+      <div class="box">
+        <div class="label">Environment</div>
+        <div class="value">{{ env }}</div>
+      </div>
+      <div class="box">
+        <div class="label">Container</div>
+        <div class="value">Docker</div>
+      </div>
+    </div>
+    <div class="links">
+      <a class="btn" href="/health">Health Check</a>
+      <a class="btn" href="/api/info">API Info</a>
+      <a class="btn sec" href="/metrics">Metrics</a>
+    </div>
+  </div>
+</body>
+</html>

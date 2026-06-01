@@ -1,0 +1,12 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.md
+.venv
+venv
+.env
+prometheus/
+grafana/
+Jenkinsfile
+docker-compose.yml
